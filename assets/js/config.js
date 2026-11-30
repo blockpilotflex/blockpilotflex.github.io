@@ -3,7 +3,7 @@ export const config = Object.freeze({
 
   supabaseKey: "sb_publishable_FaMVmPQHGR3ndnOgEu3G4w_4L9eNmpD",
 
-  portalUrl: "https://ahechavarrian94.github.io/blockpilot-web/",
+  portalUrl: "https://blockpilotflex.github.io/",
 
   appName: "BlockPilot",
 
