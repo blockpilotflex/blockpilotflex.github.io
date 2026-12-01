@@ -399,13 +399,13 @@ function refreshCodeControls() {
     busy || waiting || !recoveryEmail;
 
   $("verifyCode").disabled =
-    busy || !active;
+    busy;
 
   $("recoveryEmail").readOnly =
     busy || Boolean(recoveryEmail);
 
   $("securityCode").disabled =
-    busy || !active;
+    busy;
 
   const notice = $("expirationNotice");
 
@@ -494,11 +494,11 @@ async function verifyRecoveryCode(event) {
 
   if (busy) return;
 
-  if (!recoveryEmail ||
-      Date.now() >= codeExpiresAt) {
-    showMessage("invalidCode");
-    return;
-  }
+  const input = $("recoveryEmail");
+
+  if (!input.reportValidity()) return;
+
+  const email = input.value.trim();
 
   const code = $("securityCode").value.trim();
 
@@ -516,7 +516,7 @@ async function verifyRecoveryCode(event) {
   try {
     const { data, error } =
       await supabase.auth.verifyOtp({
-        email: recoveryEmail,
+        email: email,
         token: code,
         type: "recovery"
       });
