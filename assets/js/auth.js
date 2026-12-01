@@ -283,7 +283,7 @@ async function confirmEmail() {
     showElement("verificationPanel", false);
     showElement("successPanel", true);
 
-    showMessage("emailVerified", "success");
+    hideMessage();
 
     try {
       await supabase.auth.signOut({
