@@ -19,7 +19,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0D1117">
   <title>BlockPilot | Security Verification</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=99c4f02abe97">
 </head>
 <body>
   <main class="portal">
@@ -107,18 +107,24 @@
           </button>
         </form>
 
-        <p class="helper centered"
-          data-i18n="codeNotReceived">
-          Didn't receive the code?
-        </p>
+        <div class="resend-row">
+          <span class="helper"
+            data-i18n="codeNotReceived">
+            Didn't receive the code?
+          </span>
 
-        <button id="resendCode"
-          type="button"
-          class="secondary-button"
-          data-i18n="resendCode"
-          disabled>
-          Resend code
-        </button>
+          <button id="resendCode"
+            type="button"
+            class="secondary-button resend-link"
+            data-i18n="resendCode"
+            disabled>
+            Resend code
+          </button>
+
+          <span id="resendCountdown"
+            class="helper"
+            dir="ltr" hidden></span>
+        </div>
       </div>
 
       <form id="resetForm" method="post" hidden>
@@ -202,6 +208,6 @@
   </main>
 
   <script src="assets/js/i18n.js" defer></script>
-  <script type="module" src="assets/js/auth.bundle.js?v=5d92295ae0ed"></script>
+  <script type="module" src="assets/js/auth.bundle.js?v=3d6ec20e8acd"></script>
 </body>
 </html>

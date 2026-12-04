@@ -395,8 +395,24 @@ function refreshCodeControls() {
   $("sendCode").disabled =
     busy || waiting || Boolean(recoveryEmail);
 
-  $("resendCode").disabled =
+  const resendButton = $("resendCode");
+
+  resendButton.disabled =
     busy || waiting || !recoveryEmail;
+
+  const remaining = Math.max(
+    0,
+    Math.ceil((resendAvailableAt - now) / 1000)
+  );
+
+  const countdown = $("resendCountdown");
+
+  if (countdown) {
+    countdown.hidden = !waiting;
+    countdown.textContent = waiting
+      ? `(${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")})`
+      : "";
+  }
 
   $("verifyCode").disabled =
     busy;
