@@ -72,6 +72,8 @@ function finish(error, token = null) {
   if (finished) return;
   finished = true;
 
+  document.getElementById("captchaLoader").hidden = true;
+
   cleanup();
 
   if (error) {
@@ -163,8 +165,8 @@ function initialize() {
   }
 
   timeout = setTimeout(
-    () => finish("VERIFICATION_TIMEOUT"),
-    135000
+    () => finish("SERVICE_LOAD_TIMEOUT"),
+    15000
   );
 
   const script = document.createElement("script");
@@ -182,7 +184,18 @@ function initialize() {
       return;
     }
 
-    window.turnstile.ready(renderCaptcha);
+    clearTimeout(timeout);
+
+    timeout = setTimeout(
+      () => finish("VERIFICATION_TIMEOUT"),
+      120000
+    );
+
+    try {
+      renderCaptcha();
+    } catch (_) {
+      finish("INITIALIZATION_FAILED");
+    }
   };
 
   script.onerror = () =>

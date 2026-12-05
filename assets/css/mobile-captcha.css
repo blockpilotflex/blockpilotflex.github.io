@@ -35,3 +35,34 @@ body {
 .turnstile-container {
   min-height: 65px;
 }
+
+
+.captcha-loader {
+  width: 36px;
+  height: 36px;
+  margin: 18px auto;
+  border: 3px solid var(--border);
+  border-top-color: #35E88A;
+  border-radius: 50%;
+  animation: captcha-spin 0.85s linear infinite;
+}
+
+.captcha-loader[hidden] {
+  display: none !important;
+}
+
+:root[data-theme="light"] .captcha-loader {
+  border-top-color: #087A43;
+}
+
+@keyframes captcha-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .captcha-loader {
+    animation: none;
+  }
+}
