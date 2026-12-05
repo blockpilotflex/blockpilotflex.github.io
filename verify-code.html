@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'none';
-    script-src 'self';
+    script-src 'self' https://challenges.cloudflare.com;
     style-src 'self';
     img-src 'self' data:;
     font-src 'self';
@@ -12,14 +12,14 @@
     object-src 'none';
     base-uri 'none';
     form-action 'none';
-    frame-src 'none';
+    frame-src https://challenges.cloudflare.com;
     worker-src 'none';">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0D1117">
   <title>BlockPilot | Security Verification</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=99c4f02abe97">
+  <link rel="stylesheet" href="assets/css/style.css?v=57073a76be7a">
 </head>
 <body>
   <main class="portal">
@@ -69,6 +69,10 @@
             maxlength="254"
             dir="ltr"
             required>
+
+          <div id="turnstileContainer"
+            class="turnstile-container" hidden>
+          </div>
 
           <button id="sendCode"
             type="button"
@@ -207,7 +211,7 @@
     </footer>
   </main>
 
-  <script src="assets/js/i18n.js" defer></script>
-  <script type="module" src="assets/js/auth.bundle.js?v=3d6ec20e8acd"></script>
+  <script src="assets/js/i18n.js?v=8758e365281b" defer></script>
+  <script type="module" src="assets/js/auth.bundle.js?v=796d4f5f72d7"></script>
 </body>
 </html>

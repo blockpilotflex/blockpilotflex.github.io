@@ -1,4 +1,5 @@
 import { config } from "./config.js";
+import { requestCaptchaToken } from "./turnstile.js";
 
 import { createClient } from
   "@supabase/supabase-js";
@@ -467,10 +468,20 @@ async function sendRecoveryCode() {
   refreshCodeControls();
 
   try {
+    let captchaToken;
+
+    try {
+      captchaToken = await requestCaptchaToken();
+    } catch {
+      showMessage("captchaError");
+      return;
+    }
+
     const { error } =
       await supabase.auth.resetPasswordForEmail(
         email,
         {
+          captchaToken,
           redirectTo:
             config.portalUrl + "reset-password.html"
         }

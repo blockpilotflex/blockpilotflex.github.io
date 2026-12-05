@@ -7,6 +7,8 @@ export const config = Object.freeze({
 
   appName: "BlockPilot",
 
+  turnstileSiteKey: "0x4AAAAAAGg0GgR5TLFxkYmt",
+
   minimumPasswordLength: 8,
 
   securityCodeLength: 6,

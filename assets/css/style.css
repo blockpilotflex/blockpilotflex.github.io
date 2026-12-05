@@ -296,3 +296,19 @@ a {
 #resendCountdown[hidden] {
   display: none;
 }
+
+
+/* Responsive security verification */
+.turnstile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 16px auto;
+}
+
+.turnstile-container[hidden] {
+  display: none !important;
+}
