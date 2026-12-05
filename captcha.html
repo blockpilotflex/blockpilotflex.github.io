@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+    script-src 'self' https://challenges.cloudflare.com;
+    style-src 'self';
+    img-src 'self' data:;
+    font-src 'self';
+    connect-src 'none';
+    object-src 'none';
+    base-uri 'none';
+    form-action 'none';
+    frame-src https://challenges.cloudflare.com;
+    worker-src 'none';">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D1117">
+  <title>BlockPilot | Security Verification</title>
+  <link rel="stylesheet"
+    href="assets/css/style.css?v=57073a76be7a">
+  <link rel="stylesheet" href="assets/css/mobile-captcha.css?v=14de59f276f3">
+</head>
+<body>
+  <main class="portal">
+    <header class="brand">
+      <div class="logo">
+        <svg width="38" height="38"
+          viewBox="0 0 24 24"
+          fill="currentColor" aria-hidden="true">
+          <path d="M21 3L3 10.5L10.5 13.5L13.5 21L21 3Z"/>
+        </svg>
+      </div>
+      <h1>Block<span>Pilot</span></h1>
+      <p>Drive Smarter. Earn More.</p>
+    </header>
+
+    <section class="card">
+      <div class="security-icon">
+        <svg width="48" height="48"
+          viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.7" aria-hidden="true">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+
+      <h2 id="captchaTitle">
+        Security verification
+      </h2>
+
+      <p id="captchaDescription" class="description">
+        We are verifying your request.
+      </p>
+
+      <div id="turnstileContainer"
+        class="turnstile-container" hidden>
+      </div>
+
+      <p id="captchaStatus"
+        class="helper centered"
+        role="status" aria-live="polite">
+        Please wait...
+      </p>
+
+      <div id="captchaError"
+        class="message error"
+        role="alert" hidden>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 BlockPilot.
+    </footer>
+  </main>
+  <script type="module" src="assets/js/mobile-captcha.js?v=2c1c754b36e7"></script>
+</body>
+</html>

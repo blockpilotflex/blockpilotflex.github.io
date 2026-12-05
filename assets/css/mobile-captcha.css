@@ -1,0 +1,37 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1117;
+  --surface: #161B22;
+  --text: #F0F6FC;
+  --muted: #8B949E;
+  --border: #30363D;
+  --danger: #FF6464;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F7F6;
+  --surface: #FFFFFF;
+  --text: #17221D;
+  --muted: #59665F;
+  --border: #D4DED8;
+  --danger: #B42318;
+}
+
+:root[data-theme="light"] .security-icon,
+:root[data-theme="light"] .brand h1 span {
+  color: #087A43;
+}
+
+:root[data-theme="dark"] .security-icon,
+:root[data-theme="dark"] .brand h1 span {
+  color: #35E88A;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+.turnstile-container {
+  min-height: 65px;
+}
