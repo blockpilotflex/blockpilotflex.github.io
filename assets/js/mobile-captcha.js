@@ -11,7 +11,8 @@ const actions = new Set([
   "register",
   "anonymous",
   "password_recovery",
-  "resend_confirmation"
+  "resend_confirmation",
+  "delete_account"
 ]);
 
 const action = params.get("action");
